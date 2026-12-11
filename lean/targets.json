@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054739-7F0E-BenfieldLippardStableExceptionSetParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets by\n\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;:\\; j+s\\ne\\sum_{i=1}^{j}x_i^k\\text{ for every }(x_1,\\ldots,x_j)\\in(\\mathbb{Z}_{>0})^j\\right\\}.\n$$\n\nLet $B_k$ be the finite eventual value of $E_{k,j}$. Thus for each $k\\ge2$ there is a positive integer $J_k$ such that $E_{k,j}=B_k$ for every $j\\ge J_k$. Put $a_k=\\max B_k$ and $b_k=|B_k|$. The conjecture asserts that for every integer $k\\ge 2$, both $a_k$ and $b_k$ are odd.",
+          "title": "Oddness of the largest element and size of stable exception sets",
+          "value": "The conjecture asks whether the largest element and the number of elements of the stable exception set are both odd for every exponent under consideration."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$ 和每个正整数 $j$，定义缺失的正偏移集合\n\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;:\\;\\text{对所有 }(x_1,\\ldots,x_j)\\in(\\mathbb{Z}_{>0})^j,\\;j+s\\ne\\sum_{i=1}^{j}x_i^k\\right\\}.\n$$\n\n设 $B_k$ 为 $E_{k,j}$ 的有限稳定值。也就是说，对每个 $k\\ge 2$，存在正整数 $J_k$，使得对所有 $j\\ge J_k$ 均有 $E_{k,j}=B_k$。记 $a_k=\\max B_k$，$b_k=|B_k|$。猜想断言，对每个整数 $k\\ge 2$，$a_k$ 和 $b_k$ 都是奇数。",
+          "title": "稳定例外集的最大元与基数均为奇数",
+          "value": "这个猜想询问对所有规定范围内的指数，稳定例外集的最大元和元素个数是否均为奇数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Page ten, Section Ten, subsection One, Conjecture Ten dot Four. The stable set is defined on page eleven in Section Ten, subsection Two.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard posed the conjecture. The paper credits A. A. Zenkin with the finiteness theorem for the exceptions to exact sums of sufficiently many positive powers.",
+        "revision": "b7656ec13caede6d4a32871e6e8f9da5383022ba",
+        "sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830"
+      },
+      "state": "preparing",
+      "target_digest": "716da0a400526a152ac572b7a397b2752cc0dc9645532f56b3011b13d8012703"
+    }
+  }
 }
