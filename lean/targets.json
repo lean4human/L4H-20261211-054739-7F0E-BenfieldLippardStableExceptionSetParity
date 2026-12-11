@@ -24,6 +24,30 @@
           "value": "这个猜想询问对所有规定范围内的指数，稳定例外集的最大元和元素个数是否均为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent two and the first term count of the stable tail are included. Zero is excluded among both offsets and bases. Repeated positive bases are permitted.",
+        "correspondence": {
+          "conclusion": "For every such exponent the finite stable set has an odd maximum element and an odd cardinality. The same set witnesses both assertions.",
+          "correspondence": "The finite index type expresses exact length. The negated existence of a positive tuple is the displayed universal lack of equality. Tail equality identifies the set, and membership plus an upper bound identifies its maximum.",
+          "definitions": "Section One on page two defines exact length positive power sums. Subsection Two of Section Ten on page eleven defines the stable set from positive offsets. Page ten defines the maximum and cardinality.",
+          "hypotheses": "The exponent is an integer at least two. The term count and each base are positive integers. Each tuple has exactly the prescribed term count and may include repeated bases.",
+          "reviewer": "site-review-lAoj9pVUEME0AEGCQUIv1VVHnotLnXkeGkReJTjG34o",
+          "scope": "The target captures the full separately numbered parity conjecture. The ratio, reflection, adjacent oscillation and stabilization length are separately stated questions.",
+          "source_statement": "On printed page ten of the second preprint, Conjecture Ten dot Four asks whether the maximum and the cardinality of the stable exception set are both odd at every exponent from two onward."
+        },
+        "dependencies": "Theorem One dot One of Zenkin gives finiteness at sufficiently large lengths. Theorem Ten dot Nine gives the descending inclusion whose finite eventual value is described at the opening of subsection Two of Section Ten.",
+        "domains": "Natural numbers express the integer exponents from two onward, positive term counts, positive bases and positive offsets. A set of naturals with a finiteness condition represents the stable set.",
+        "evidence": {
+          "audit_sha256": "2876eb7147006886649278d8a3c624d3197308ef23e8c513ca05aca61792aeea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89a71146cff215944e7e70fd84e064a520a94bf7aa36072268f653aef1c8f78c"
+        },
+        "nonvacuity": "No exact length positive power sum equals the term count plus one for any eligible exponent. A sum of all ones is too small, and replacing any base by an integer at least two makes the sum too large. Hence the stable finite set has a maximum.",
+        "preparer": "site-publication-b7656ec13caede6d4a32871e6e8f9da5383022ba",
+        "reviewer": "site-review-lAoj9pVUEME0AEGCQUIv1VVHnotLnXkeGkReJTjG34o",
+        "source_sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830",
+        "target_digest": "716da0a400526a152ac572b7a397b2752cc0dc9645532f56b3011b13d8012703"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "b7656ec13caede6d4a32871e6e8f9da5383022ba",
         "sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "716da0a400526a152ac572b7a397b2752cc0dc9645532f56b3011b13d8012703"
     }
   }

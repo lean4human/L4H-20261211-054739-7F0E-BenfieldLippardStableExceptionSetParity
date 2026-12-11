@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent two is included and is the first column of Table Two. The eventual threshold is at least one.",
+      "clause": "exponent-and-finiteness",
+      "conclusion": "The target requires a finite set of natural offsets for each eligible exponent. Equality on the stable tail determines which set it is.",
+      "definitions": "The paper introduces the stable exception sets beginning at exponent two. The finite set in Lean is the set of offsets for the chosen exponent.",
+      "dependencies": "Zenkin gives finiteness at large lengths and Theorem Ten dot Nine gives descending inclusion. Together they give a finite eventual value.",
+      "hypotheses": "An integer exponent of at least two lies in the naturals. The term count is positive in the source and in the stable tail of the Lean statement.",
+      "nonvacuity": "The exponent domain includes two. Zenkin gives a finite exceptional set at sufficiently large term counts for each eligible exponent.",
+      "quantifiers": "The target quantifies over every natural exponent at least two and chooses a finite set separately for each exponent.",
+      "scope_and_credit": "Benfield and Lippard pose the parity question. The paper attributes the exact length finiteness theorem to A. A. Zenkin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An offset of zero is excluded. Its associated integer is represented by all ones. The offset one satisfies the positivity restriction.",
+      "clause": "missing-positive-offsets",
+      "conclusion": "An offset belongs to the set precisely when it is positive and there is no tuple of positive bases whose powers sum to the term count plus that offset.",
+      "definitions": "A function on the finite index type enumerates exactly the required number of natural bases. Each base is positive and repetitions are permitted.",
+      "dependencies": "Section One defines exact positive power representations. Subsection Two of Section Ten shifts the raw exceptions to positive offsets before stabilization.",
+      "hypotheses": "Adding the offset to the term count gives the integer whose representability is tested. A strictly positive offset corresponds to an integer greater than the term count.",
+      "nonvacuity": "The offset one is missing at every admissible exponent and length. All ones sum to the term count, and a base of at least two makes the sum too large.",
+      "quantifiers": "For each positive offset the displayed definition ranges over every tuple of the prescribed length. Lean negates the existence of a representing tuple.",
+      "scope_and_credit": "The shifted set and its stable value come from Benfield and Lippard. The tuple description keeps the same set of possible sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail includes its first term count. For earlier term counts the source defines any extra exceptions as residual offsets.",
+      "clause": "eventual-equality",
+      "conclusion": "The whole missing positive offset set agrees with the stable set at each term count in the tail. The README equality follows by symmetry from the Lean equality.",
+      "definitions": "The set is the finite eventual value of the descending chain. Two witnesses agree by evaluating both equalities at a term count beyond both thresholds.",
+      "dependencies": "Theorem One dot One supplies finiteness at sufficiently large lengths. Theorem Ten dot Nine gives inclusion by padding representations with a summand equal to one.",
+      "hypotheses": "The threshold is a positive natural number, and the equality holds from that threshold onward. Any valid positive threshold can serve as the witness.",
+      "nonvacuity": "A finite member of the descending chain has only finitely many members available to remove. Each strict decrease deletes at least one, so a constant tail exists.",
+      "quantifiers": "For each exponent there is a positive threshold. A single set agrees with the missing offsets for every term count at least that threshold.",
+      "scope_and_credit": "The opening of subsection Two of Section Ten specifies the stable set. Benfield and Lippard state descending inclusion and credit Zenkin with finiteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent two the table lists thirteen as the largest offset and seven as the cardinality. The claim includes every exponent at least two.",
+      "clause": "maximum-and-cardinality-parity",
+      "conclusion": "The final conjunction requires an odd largest offset and an odd total number of stable exception offsets. This is the affirmative content of Conjecture Ten dot Four.",
+      "definitions": "Lean characterizes the maximum by membership and an upper bound on all members. The natural cardinality of the finite set is the source count.",
+      "dependencies": "The maximum and natural cardinality use finiteness and nonemptiness of the stable set. Table Two supplies examples at exponents two through nine.",
+      "hypotheses": "The stable set is finite and contains the positive offset one, so it has a maximum. Oddness applies to the maximum and the cardinality.",
+      "nonvacuity": "The offset one is missing at every admissible length, which ensures that the stable set is nonempty and that its maximum is a member.",
+      "quantifiers": "Both oddness requirements apply to every exponent in the source range. The maximum is selected from the same stable set used for cardinality.",
+      "scope_and_credit": "Brennan Benfield and Oliver Lippard posed the parity conjecture. Their separately numbered Conjecture Ten dot Five concerns changes in cardinality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89a71146cff215944e7e70fd84e064a520a94bf7aa36072268f653aef1c8f78c",
+  "repository": "lean4human/L4H-20261211-054739-7F0E-BenfieldLippardStableExceptionSetParity",
+  "reviewer_operation": "site-review-lAoj9pVUEME0AEGCQUIv1VVHnotLnXkeGkReJTjG34o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines exact length positive base representations on printed page two and the stable positive offset set on page eleven. The opening of subsection One of Section Ten on page ten sets the exponent domain and defines the maximum and the number of elements. Conjecture Ten dot Four on that page asserts both oddness conditions for every eligible exponent. The frozen source and Lean fragments together account for the full domain, the offset test, finiteness, the constant tail and both required conclusions. The oscillation result answers the separately numbered Conjecture Ten dot Five.",
+  "source_digest": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830",
+  "target_id": "proposition"
+}
