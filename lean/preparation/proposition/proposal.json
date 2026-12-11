@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets by",
+      "id": "exponent-and-finiteness",
+      "lean_fragment": "  ∀ k : ℕ, 2 ≤ k →\n    ∃ B : Set ℕ, B.Finite ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;:\\; j+s\\ne\\sum_{i=1}^{j}x_i^k\\text{ for every }(x_1,\\ldots,x_j)\\in(\\mathbb{Z}_{>0})^j\\right\\}.\n$$",
+      "id": "missing-positive-offsets",
+      "lean_fragment": "        B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the finite eventual value of $E_{k,j}$. Thus for each $k\\ge2$ there is a positive integer $J_k$ such that $E_{k,j}=B_k$ for every $j\\ge J_k$.",
+      "id": "eventual-equality",
+      "lean_fragment": "    ∃ B : Set ℕ, B.Finite ∧\n      (∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $a_k=\\max B_k$ and $b_k=|B_k|$. The conjecture asserts that for every integer $k\\ge 2$, both $a_k$ and $b_k$ are odd.",
+      "id": "maximum-and-cardinality-parity",
+      "lean_fragment": "      ∃ a : ℕ, a ∈ B ∧ (∀ s ∈ B, s ≤ a) ∧ Odd a ∧ Odd (B.ncard)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7656ec13caede6d4a32871e6e8f9da5383022ba",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the finite stable set of positive offsets missing from sums with exactly the prescribed number of positive powers. It expresses oddness of its largest offset and of its cardinality for every eligible exponent.",
+      "credit": "Brennan Benfield and Oliver Lippard posed the parity conjecture on page ten and described the stable set on page eleven of the second preprint version. They credit A. A. Zenkin with finiteness of the exceptions for sufficiently large term counts.",
+      "motivation": "The paper records that the largest stable missing offset and the number of stable missing offsets are both odd for exponents from two through nine. The authors ask whether this pattern holds at every integer exponent at least two.",
+      "statement": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets by\n\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;:\\; j+s\\ne\\sum_{i=1}^{j}x_i^k\\text{ for every }(x_1,\\ldots,x_j)\\in(\\mathbb{Z}_{>0})^j\\right\\}.\n$$\n\nLet $B_k$ be the finite eventual value of $E_{k,j}$. Thus for each $k\\ge2$ there is a positive integer $J_k$ such that $E_{k,j}=B_k$ for every $j\\ge J_k$. Put $a_k=\\max B_k$ and $b_k=|B_k|$. The conjecture asserts that for every integer $k\\ge 2$, both $a_k$ and $b_k$ are odd.",
+      "title": "Oddness of the largest element and size of stable exception sets"
+    },
+    "zh": {
+      "contribution": "将恰好指定项数的正整数幂之和所缺失的正偏移写成集合，并定义其有限稳定值。目标要求对每个适用指数，该集合的最大元和基数同时为奇数。",
+      "credit": "布伦南·本菲尔德和奥利弗·利帕德在第二版预印本第十页定义这两个量并提出奇偶性猜想，在第十一页说明稳定集合。论文将充分大项数下的例外有限性定理归于 A. A. Zenkin。",
+      "motivation": "论文列举指数从二到九的情形，其中最大的稳定缺失偏移和稳定缺失偏移的个数均为奇数。作者询问这个现象是否对每个至少为二的整数指数都成立。",
+      "statement": "对每个整数 $k\\ge 2$ 和每个正整数 $j$，定义缺失的正偏移集合\n\n$$\nE_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}\\;:\\;\\text{对所有 }(x_1,\\ldots,x_j)\\in(\\mathbb{Z}_{>0})^j,\\;j+s\\ne\\sum_{i=1}^{j}x_i^k\\right\\}.\n$$\n\n设 $B_k$ 为 $E_{k,j}$ 的有限稳定值。也就是说，对每个 $k\\ge 2$，存在正整数 $J_k$，使得对所有 $j\\ge J_k$ 均有 $E_{k,j}=B_k$。记 $a_k=\\max B_k$，$b_k=|B_k|$。猜想断言，对每个整数 $k\\ge 2$，$a_k$ 和 $b_k$ 都是奇数。",
+      "title": "稳定例外集的最大元与基数均为奇数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054739-7F0E-BenfieldLippardStableExceptionSetParity",
+  "review_scope": {
+    "boundary_cases": "Exponent two and the first term count of the stable tail are included. Zero is excluded among both offsets and bases. Repeated positive bases are permitted.",
+    "correspondence": {
+      "conclusion": "For every such exponent the finite stable set has an odd maximum element and an odd cardinality. The same set witnesses both assertions.",
+      "correspondence": "The finite index type expresses exact length. The negated existence of a positive tuple is the displayed universal lack of equality. Tail equality identifies the set, and membership plus an upper bound identifies its maximum.",
+      "definitions": "Section One on page two defines exact length positive power sums. Subsection Two of Section Ten on page eleven defines the stable set from positive offsets. Page ten defines the maximum and cardinality.",
+      "hypotheses": "The exponent is an integer at least two. The term count and each base are positive integers. Each tuple has exactly the prescribed term count and may include repeated bases.",
+      "reviewer": "site-review-lAoj9pVUEME0AEGCQUIv1VVHnotLnXkeGkReJTjG34o",
+      "scope": "The target captures the full separately numbered parity conjecture. The ratio, reflection, adjacent oscillation and stabilization length are separately stated questions.",
+      "source_statement": "On printed page ten of the second preprint, Conjecture Ten dot Four asks whether the maximum and the cardinality of the stable exception set are both odd at every exponent from two onward."
+    },
+    "dependencies": "Theorem One dot One of Zenkin gives finiteness at sufficiently large lengths. Theorem Ten dot Nine gives the descending inclusion whose finite eventual value is described at the opening of subsection Two of Section Ten.",
+    "domains": "Natural numbers express the integer exponents from two onward, positive term counts, positive bases and positive offsets. A set of naturals with a finiteness condition represents the stable set.",
+    "nonvacuity": "No exact length positive power sum equals the term count plus one for any eligible exponent. A sum of all ones is too small, and replacing any base by an integer at least two makes the sum too large. Hence the stable finite set has a maximum.",
+    "preparer": "site-publication-b7656ec13caede6d4a32871e6e8f9da5383022ba",
+    "reviewer": "site-review-lAoj9pVUEME0AEGCQUIv1VVHnotLnXkeGkReJTjG34o",
+    "source_sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830",
+    "target_digest": "716da0a400526a152ac572b7a397b2752cc0dc9645532f56b3011b13d8012703"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Page ten, Section Ten, subsection One, Conjecture Ten dot Four. The stable set is defined on page eleven in Section Ten, subsection Two.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard posed the conjecture. The paper credits A. A. Zenkin with the finiteness theorem for the exceptions to exact sums of sufficiently many positive powers.",
+    "revision": "b7656ec13caede6d4a32871e6e8f9da5383022ba",
+    "sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830"
+  },
+  "source_digest": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830",
+  "sources": {
+    "README.md": {
+      "sha256": "81777ee14b61f26bb6e090b21b13699c46052036bec176693cf75496c7263830"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k →\n    ∃ B : Set ℕ, B.Finite ∧\n      (∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧\n      ∃ a : ℕ, a ∈ B ∧ (∀ s ∈ B, s ≤ a) ∧ Odd a ∧ Odd (B.ncard)\n",
+    "state": "preparing",
+    "target_digest": "716da0a400526a152ac572b7a397b2752cc0dc9645532f56b3011b13d8012703"
+  },
+  "target_id": "proposition"
+}
